@@ -1,0 +1,213 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=Poppins:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 260 20% 4%;
+    --foreground: 270 20% 92%;
+
+    --card: 260 20% 8%;
+    --card-foreground: 270 20% 92%;
+
+    --popover: 260 20% 8%;
+    --popover-foreground: 270 20% 92%;
+
+    --primary: 270 100% 50%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 260 30% 14%;
+    --secondary-foreground: 270 20% 92%;
+
+    --muted: 260 20% 12%;
+    --muted-foreground: 260 10% 55%;
+
+    --accent: 180 100% 50%;
+    --accent-foreground: 260 20% 4%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 270 40% 20%;
+    --input: 270 40% 20%;
+    --ring: 270 100% 50%;
+
+    --radius: 0.75rem;
+
+    /* Custom neon tokens */
+    --neon-violet: 270 100% 50%;
+    --neon-cyan: 180 100% 50%;
+    --neon-pink: 320 100% 60%;
+    --neon-blue: 220 100% 60%;
+
+    --glass-bg: 260 30% 10%;
+    --glass-border: 270 40% 25%;
+
+    --glow-violet: 0 0 20px hsl(270 100% 50% / 0.5), 0 0 60px hsl(270 100% 50% / 0.2);
+    --glow-cyan: 0 0 20px hsl(180 100% 50% / 0.5), 0 0 60px hsl(180 100% 50% / 0.2);
+    --glow-pink: 0 0 20px hsl(320 100% 60% / 0.5), 0 0 60px hsl(320 100% 60% / 0.2);
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Inter', sans-serif;
+
+    --sidebar-background: 260 20% 6%;
+    --sidebar-foreground: 270 20% 92%;
+    --sidebar-primary: 270 100% 50%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 260 30% 14%;
+    --sidebar-accent-foreground: 270 20% 92%;
+    --sidebar-border: 270 40% 20%;
+    --sidebar-ring: 270 100% 50%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+  }
+
+  h4, h5, h6 {
+    font-family: var(--font-heading);
+  }
+
+  ::selection {
+    background: hsl(var(--neon-violet) / 0.4);
+    color: hsl(var(--foreground));
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: hsl(var(--background));
+  }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--neon-violet) / 0.4);
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: hsl(var(--neon-violet) / 0.6);
+  }
+}
+
+@layer components {
+  .glass {
+    background: hsl(var(--glass-bg) / 0.6);
+    backdrop-filter: blur(20px);
+    border: 1px solid hsl(var(--glass-border) / 0.3);
+  }
+
+  .glass-strong {
+    background: hsl(var(--glass-bg) / 0.8);
+    backdrop-filter: blur(30px);
+    border: 1px solid hsl(var(--glass-border) / 0.4);
+  }
+
+  .neon-text {
+    color: hsl(var(--neon-violet));
+    text-shadow: 0 0 10px hsl(var(--neon-violet) / 0.6), 0 0 40px hsl(var(--neon-violet) / 0.3);
+  }
+
+  .neon-text-cyan {
+    color: hsl(var(--neon-cyan));
+    text-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.6), 0 0 40px hsl(var(--neon-cyan) / 0.3);
+  }
+
+  .neon-border {
+    border-color: hsl(var(--neon-violet) / 0.5);
+    box-shadow: var(--glow-violet);
+  }
+
+  .neon-border-cyan {
+    border-color: hsl(var(--neon-cyan) / 0.5);
+    box-shadow: var(--glow-cyan);
+  }
+
+  .glow-button {
+    @apply relative px-8 py-3 rounded-lg font-semibold tracking-wider uppercase text-sm overflow-hidden;
+    font-family: var(--font-heading);
+    background: linear-gradient(135deg, hsl(var(--neon-violet)), hsl(var(--neon-blue)));
+    color: hsl(var(--primary-foreground));
+    box-shadow: 0 0 20px hsl(var(--neon-violet) / 0.4);
+    transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.3s ease;
+  }
+  .glow-button:hover {
+    box-shadow: 0 0 30px hsl(var(--neon-violet) / 0.6), 0 0 60px hsl(var(--neon-violet) / 0.3);
+    transform: translateY(-2px) scale(1.05);
+  }
+  .glow-button:active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .glow-button-outline {
+    @apply relative px-8 py-3 rounded-lg font-semibold tracking-wider uppercase text-sm overflow-hidden;
+    font-family: var(--font-heading);
+    background: transparent;
+    color: hsl(var(--neon-cyan));
+    border: 1px solid hsl(var(--neon-cyan) / 0.5);
+    box-shadow: 0 0 10px hsl(var(--neon-cyan) / 0.2);
+    transition: all 0.3s ease;
+  }
+  .glow-button-outline:hover {
+    background: hsl(var(--neon-cyan) / 0.1);
+    box-shadow: 0 0 20px hsl(var(--neon-cyan) / 0.4), 0 0 40px hsl(var(--neon-cyan) / 0.2);
+    transform: translateY(-2px) scale(1.02);
+  }
+
+  .section-title {
+    @apply text-3xl md:text-4xl lg:text-5xl font-bold text-center mb-4;
+    font-family: var(--font-display);
+  }
+
+  .section-subtitle {
+    @apply text-center mb-16 max-w-2xl mx-auto;
+    color: hsl(var(--muted-foreground));
+    font-family: var(--font-body);
+  }
+
+  .grid-bg {
+    background-image:
+      linear-gradient(hsl(var(--neon-violet) / 0.05) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--neon-violet) / 0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 20px hsl(var(--neon-violet) / 0.4); }
+  50% { box-shadow: 0 0 40px hsl(var(--neon-violet) / 0.7), 0 0 80px hsl(var(--neon-violet) / 0.3); }
+}
+
+@keyframes typing-cursor {
+  0%, 100% { border-color: hsl(var(--neon-cyan)); }
+  50% { border-color: transparent; }
+}
+
+@keyframes ring-rotate {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
