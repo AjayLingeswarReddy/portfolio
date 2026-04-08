@@ -2,11 +2,11 @@ import { useRef } from "react";
 import { motion, useInView } from "framer-motion";
 
 const milestones = [
-  { year: "2022", title: "Started B.Tech", description: "Began my journey in Computer Science, diving into programming fundamentals." },
-  { year: "2023", title: "Discovered ML", description: "Built first machine learning models and fell in love with data science." },
-  { year: "2023", title: "Full Stack Projects", description: "Developed end-to-end web applications using modern frameworks." },
-  { year: "2024", title: "Healthcare AI Project", description: "Created a disease prediction system using advanced ML techniques." },
-  { year: "2025", title: "Building the Future", description: "Continuing to push boundaries in AI and web development." },
+  { year: "2023", title: "Started B.Tech", description: "Began my journey in Computer Science, diving into programming fundamentals." },
+  { year: "2024", title: "Discovered ML", description: "Built first machine learning models and fell in love with data science." },
+  { year: "2025", title: "Full Stack Projects", description: "Developed end-to-end web applications using modern frameworks." },
+  { year: "2026", title: "Healthcare AI Project", description: "Created a disease prediction system using advanced ML techniques." },
+  { year: "2027", title: "Building the Future", description: "Continuing to push boundaries in AI and web development." },
 ];
 
 function TimelineItem({ item, index }: { item: typeof milestones[0]; index: number }) {
